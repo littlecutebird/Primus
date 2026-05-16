@@ -45,6 +45,14 @@ from megatron.core.transformer.transformer_layer import (
     TransformerLayerSubmodules,
 )
 
+
+class MLASelfAttentionWithLayerOffset(MLASelfAttention):
+    """Ignore TransformerLayer pipeline-offset kwargs unsupported by this MLA class."""
+
+    def __init__(self, *args, pp_layer_offset=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+
 moe = get_moe_module_spec(
     use_te=True,
     num_experts=8,  # Can be any positive integer (must not be None).
@@ -75,7 +83,7 @@ hybrid_stack_spec = ModuleSpec(
             submodules=TransformerLayerSubmodules(
                 input_layernorm=TENorm,
                 self_attention=ModuleSpec(
-                    module=MLASelfAttention,
+                    module=MLASelfAttentionWithLayerOffset,
                     params={"attn_mask_type": AttnMaskType.causal},
                     submodules=MLASelfAttentionSubmodules(
                         linear_q_proj=TEColumnParallelLinear,
