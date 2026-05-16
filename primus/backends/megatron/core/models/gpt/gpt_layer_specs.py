@@ -10,6 +10,7 @@ Primus GPT Layer Specs
 Primus implementation of Megatron GPT layer specs.
 """
 
+import inspect
 import warnings
 from typing import Optional
 
@@ -21,6 +22,16 @@ from primus.backends.megatron.core.transformer.attention import (
     Lfm2ShortConv,
     Lfm2ShortConvSubmodules,
 )
+
+
+def _add_kwarg_if_supported(fn, kwargs: dict, name: str, value):
+    try:
+        params = inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return kwargs
+    if name in params:
+        kwargs[name] = value
+    return kwargs
 
 
 def get_gpt_decoder_layer_specs(
@@ -70,36 +81,50 @@ def get_gpt_decoder_layer_specs(
         get_gpt_layer_with_transformer_engine_spec,
     )
 
+    moe_use_legacy_grouped_gemm = getattr(config, "moe_use_legacy_grouped_gemm", False)
+
     dense_layer_spec = get_gpt_layer_with_transformer_engine_spec(
-        num_experts=None,
-        moe_grouped_gemm=False,
-        qk_layernorm=config.qk_layernorm,
-        multi_latent_attention=config.multi_latent_attention,
-        moe_use_legacy_grouped_gemm=config.moe_use_legacy_grouped_gemm,
-        qk_l2_norm=qk_l2_norm,
-        use_kitchen=config.use_kitchen,
-        use_te_activation_func=config.use_te_activation_func,
-        use_kitchen_attention=config.use_kitchen_attention,
-        kitchen_attention_backend=config.kitchen_attention_backend,
+        **_add_kwarg_if_supported(
+            get_gpt_layer_with_transformer_engine_spec,
+            {
+                "num_experts": None,
+                "moe_grouped_gemm": False,
+                "qk_layernorm": config.qk_layernorm,
+                "multi_latent_attention": config.multi_latent_attention,
+                "qk_l2_norm": qk_l2_norm,
+                "use_kitchen": config.use_kitchen,
+                "use_te_activation_func": config.use_te_activation_func,
+                "use_kitchen_attention": config.use_kitchen_attention,
+                "kitchen_attention_backend": config.kitchen_attention_backend,
+            },
+            "moe_use_legacy_grouped_gemm",
+            moe_use_legacy_grouped_gemm,
+        )
     )
     moe_layer_spec = get_gpt_layer_with_transformer_engine_spec(
-        num_experts=config.num_moe_experts,
-        moe_grouped_gemm=config.moe_grouped_gemm,
-        qk_layernorm=config.qk_layernorm,
-        multi_latent_attention=config.multi_latent_attention,
-        moe_use_legacy_grouped_gemm=config.moe_use_legacy_grouped_gemm,
-        qk_l2_norm=qk_l2_norm,
-        use_kitchen=config.use_kitchen,
-        use_te_activation_func=config.use_te_activation_func,
-        use_kitchen_attention=config.use_kitchen_attention,
-        kitchen_attention_backend=config.kitchen_attention_backend,
+        **_add_kwarg_if_supported(
+            get_gpt_layer_with_transformer_engine_spec,
+            {
+                "num_experts": config.num_moe_experts,
+                "moe_grouped_gemm": config.moe_grouped_gemm,
+                "qk_layernorm": config.qk_layernorm,
+                "multi_latent_attention": config.multi_latent_attention,
+                "qk_l2_norm": qk_l2_norm,
+                "use_kitchen": config.use_kitchen,
+                "use_te_activation_func": config.use_te_activation_func,
+                "use_kitchen_attention": config.use_kitchen_attention,
+                "kitchen_attention_backend": config.kitchen_attention_backend,
+            },
+            "moe_use_legacy_grouped_gemm",
+            moe_use_legacy_grouped_gemm,
+        )
     )
     dense_lfm_layer_spec = get_lfm_layer_with_transformer_engine_spec(
         num_experts=None,
         moe_grouped_gemm=False,
         qk_layernorm=config.qk_layernorm,
         multi_latent_attention=config.multi_latent_attention,
-        moe_use_legacy_grouped_gemm=config.moe_use_legacy_grouped_gemm,
+        moe_use_legacy_grouped_gemm=moe_use_legacy_grouped_gemm,
         qk_l2_norm=qk_l2_norm,
         use_kitchen=config.use_kitchen,
         use_te_activation_func=config.use_te_activation_func,
@@ -111,7 +136,7 @@ def get_gpt_decoder_layer_specs(
         moe_grouped_gemm=config.moe_grouped_gemm,
         qk_layernorm=config.qk_layernorm,
         multi_latent_attention=config.multi_latent_attention,
-        moe_use_legacy_grouped_gemm=config.moe_use_legacy_grouped_gemm,
+        moe_use_legacy_grouped_gemm=moe_use_legacy_grouped_gemm,
         qk_l2_norm=qk_l2_norm,
         use_kitchen=config.use_kitchen,
         use_te_activation_func=config.use_te_activation_func,
@@ -211,12 +236,18 @@ def get_lfm_layer_with_transformer_engine_spec(
     )
 
     mlp = get_mlp_module_spec_for_backend(
-        backend=backend,
-        num_experts=num_experts,
-        moe_grouped_gemm=moe_grouped_gemm,
-        moe_use_legacy_grouped_gemm=moe_use_legacy_grouped_gemm,
-        use_te_op_fuser=use_te_op_fuser,
-        use_te_activation_func=use_te_activation_func,
+        **_add_kwarg_if_supported(
+            get_mlp_module_spec_for_backend,
+            {
+                "backend": backend,
+                "num_experts": num_experts,
+                "moe_grouped_gemm": moe_grouped_gemm,
+                "use_te_op_fuser": use_te_op_fuser,
+                "use_te_activation_func": use_te_activation_func,
+            },
+            "moe_use_legacy_grouped_gemm",
+            moe_use_legacy_grouped_gemm,
+        )
     )
 
     return ModuleSpec(
