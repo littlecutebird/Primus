@@ -15,6 +15,7 @@ normalization: "RMSNorm"
 # Mamba parameters
 is_hybrid_model: true
 hybrid_attention_ratio: 0.25
+hybrid_override_pattern: "*-M-M-M-*-M-M-M-*-M-M-M-*-M-M-M-*-M-M-M-*-M-M-M-*-M-M-M-"
 mamba_state_dim: 128
 mamba_head_dim: 128
 mamba_num_groups: 8

@@ -1,0 +1,8 @@
+job:
+  dump_folder: "./outputs"
+  description: "GPT-OSS 20B training"
+
+model:
+  name: "gpt_oss"
+  flavor: "20B"
+  hf_assets_path: "openai/gpt-oss-20b"
