@@ -204,6 +204,7 @@ docker_podman_proxy run --rm \
     --env REBUILD_PRIMUS_TURBO \
     --env REBUILD_UEP \
     --env USING_UEP \
+    --env HIP_VISIBLE_DEVICES \
     "${ENV_ARGS[@]}" \
     --ulimit core=0:0 \
     --ipc=host --network=host \

@@ -166,8 +166,8 @@ LOG_INFO_RANK0 ""
 # -------------------- NCCL and Communication Setup --------------------
 
 # Set visible GPUs for the current node (0 to GPUS_PER_NODE-1)
-HIP_VISIBLE_DEVICES=$(seq -s, 0 $((GPUS_PER_NODE - 1)))
-export HIP_VISIBLE_DEVICES
+# HIP_VISIBLE_DEVICES=$(seq -s, 0 $((GPUS_PER_NODE - 1)))
+# export HIP_VISIBLE_DEVICES
 
 # Keep ROCm libraries ahead of any system-provided HSA runtime.
 ensure_rocm_ld_library_path

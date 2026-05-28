@@ -10,9 +10,13 @@ tyro
 torchao
 blobfile
 torchdata>=0.8.0
-datasets>=3.6.0
+datasets>=3.6.0,<4.0.0
+huggingface-hub>=0.34.0,<1.0.0
+transformers>=4.51.0,<5.0.0
+pandas<3
+pyarrow<22
+packaging<26
 mlflow==3.4.0
 pyrsmi
 plotext
 flash-linear-attention
-causal-conv1d
