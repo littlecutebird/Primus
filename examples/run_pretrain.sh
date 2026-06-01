@@ -182,8 +182,7 @@ export NCCL_CHECKS_DISABLE=1
 # Set InfiniBand GID index for NCCL communication
 if [ "$USING_AINIC" == "1" ]; then
     LOG_INFO_RANK0 "Using AINIC"
-    # unset NCCL_IB_GID_INDEX
-    export NCCL_IB_GID_INDEX=1
+    export NCCL_IB_GID_INDEX=${NCCL_IB_GID_INDEX:-1}
     # export NCCL_IB_ROCE_VERSION_NUM=2
     if [ -z "${TC_RESULTS:-}" ]; then
         export NCCL_IB_TC=${NCCL_IB_TC:-104}
