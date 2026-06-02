@@ -1,0 +1,329 @@
+W0601 07:40:13.174000 118 torch/distributed/run.py:852] 
+W0601 07:40:13.174000 118 torch/distributed/run.py:852] *****************************************
+W0601 07:40:13.174000 118 torch/distributed/run.py:852] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0601 07:40:13.174000 118 torch/distributed/run.py:852] *****************************************
+[Primus:Runtime] Applying CLI overrides: {'model': {'hf_assets_path': '/scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B'}}
+[Primus:Env] HF_HOME already set: /scratch/longnguyen37/Primus/data/huggingface
+[Primus:Env] rank=0, world_size=8, local_rank=0, master=localhost:9800
+[[32m20260601 07:40:13[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------datasets.py:54] : PyTorch version 2.10.0a0+git449b176 available.[0m
+[[32m20260601 07:40:13[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[backend_registry.py:119] : [Primus:BackendRegistry] lazy-load backend='torchtitan' module='primus.backends.torchtitan'[0m
+[[32m20260601 07:40:13[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--backend_adapter.py:68] : [Primus:torchtitan] sys.path.insert → /scratch/longnguyen37/Primus/third_party/torchtitan[0m
+[[32m20260601 07:40:13[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--backend_adapter.py:46] : [Primus:torchtitan] Backend prepared[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[torchtitan_adapter.py:87] : [Primus:TorchTitanAdapter] Converted Primus module params → TorchTitan args[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----train_runtime.py:148] : [Runtime] Applying build_args patches...[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[------patch_runner.py:92] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[------patch_runner.py:93] : [Patch] Executing patches: backend=torchtitan, phase=build_args, backend_version=0.1.0, primus_version=None, model=namespace(name='qwen3', flavor='30B-A3B', hf_assets_path='Qwen/Qwen3-30B-A3B', converters=['primus_turbo']), module=pre_trainer, platform=None, dry_run=False, enabled_ids=None[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----patch_runner.py:107] : [Patch] Pre-filtered 0 patches (out of 0 total) for torchtitan/build_args[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----patch_runner.py:143] : [Patch] Applied 0/0 patches for torchtitan/build_args: [][0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----patch_runner.py:146] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:210] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:220] : Final backend args (after patches): (148 parameters)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.early_stop                                   : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.memory_budget                                : 0.5 (float)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.mode                                         : selective (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.per_op_sac_force_recompute_mm_shapes_by_fqns : ['moe.router.gate'] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.selective_ac_option                          : op (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.visualize_memory_budget_pareto               : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.async_mode                                              : disabled (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.create_seed_checkpoint                                  : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.enable                                                  : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.enable_first_step_checkpoint                            : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.enable_ft_dataloader_checkpoints                        : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.exclude_from_loading                                    : [] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.export_dtype                                            : float16 (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.folder                                                  : checkpoint (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.initial_load_in_hf                                      : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.initial_load_in_hf_quantized                            : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.initial_load_model_only                                 : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.initial_load_path                                       : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.interval                                                : 500 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.keep_latest_k                                           : 10 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.last_save_in_hf                                         : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.last_save_model_only                                    : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.load_only                                               : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.load_step                                               : -1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.init_timeout_seconds                                          : 300 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.save_traces_file_prefix                                       : rank_ (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.save_traces_folder                                            : comm_traces (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.trace_buf_size                                                : 20000 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.train_timeout_seconds                                         : 100 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   compile.backend                                                    : inductor (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   compile.components                                                 : ['model', 'loss'] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   compile.enable                                                     : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   experimental.custom_args_module                                    : primus.backends.torchtitan.primus_turbo_extensions.config_extension (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   experimental.custom_import                                         :  (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.enable                                             : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.group_size                                         : 0 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.min_replica_size                                   : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.process_group                                      : gloo (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.process_group_timeout_ms                           : 10000 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.replica_id                                         : 0 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.semi_sync_method                                   : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   file_sink_level                                                    : DEBUG (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.config_file                                                    : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.custom_config_module                                           :  (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.description                                                    : Qwen 3 30B-A3B training (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.dump_folder                                                    : ./outputs (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.print_config                                                   : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   lr_scheduler.decay_ratio                                           : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   lr_scheduler.decay_type                                            : linear (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   lr_scheduler.min_lr_factor                                         : 0.0 (float)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   lr_scheduler.warmup_steps                                          : 2 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   memory_estimation.disable_fake_mode                                : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   memory_estimation.enable                                           : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.disable_color_printing                                     : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.enable_tensorboard                                         : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.enable_wandb                                               : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.log_freq                                                   : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.save_for_all_ranks                                         : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.save_tb_folder                                             : tb (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.converters                                                   : ['primus_turbo'] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.flavor                                                       : 30B-A3B (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.hf_assets_path                                               : /scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.name                                                         : qwen3 (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.print_after_conversion                                       : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.tokenizer_path                                               : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.beta1                                                    : 0.9 (float)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.beta2                                                    : 0.95 (float)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.early_step_in_backward                                   : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.eps                                                      : 1e-08 (float)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.implementation                                           : fused (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.lr                                                       : 0.0003 (float)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.name                                                     : AdamW (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.weight_decay                                             : 0.1 (float)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.context_parallel_degree                                : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.context_parallel_rotate_method                         : allgather (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.data_parallel_replicate_degree                         : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.data_parallel_shard_degree                             : 8 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.disable_loss_parallel                                  : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.enable_async_tensor_parallel                           : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.enable_compiled_autograd                               : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.expert_parallel_degree                                 : 8 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.expert_tensor_parallel_degree                          : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.fsdp_reshard_after_forward                             : default (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.module_fqns_per_model_part                             : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_degree                               : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_first_stage_less_layers              : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_last_stage_less_layers               : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_layers_per_stage                     : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_microbatch_size                      : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_schedule                             : 1F1B (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_schedule_csv                         :  (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_split_points                         : [] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.tensor_parallel_degree                                 : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.enable_attention_float8                               : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.enable_embedding_autocast                             : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.enable_primus_turbo                                   : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_classic_attention                                 : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_moe_fp8                                           : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_async_tp                                    : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_attention                                   : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_float8_linear                               : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_grouped_mm                                  : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_mx_linear                                   : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.enable_memory_snapshot                                   : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.enable_profiling                                         : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.profile_freq                                             : 10 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.profiler_active                                          : 1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.profiler_warmup                                          : 3 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.save_memory_snapshot_folder                              : memory_snapshot (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.save_traces_folder                                       : profile_traces (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.grouped_mm.float8.fqns                                    : [] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.grouped_mm.mx.fqns                                        : [] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.grouped_mm.mx.recipe_name                                 : mxfp8 (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.emulate                                     : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.enable_fsdp_float8_all_gather               : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.filter_fqns                                 : [] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.precompute_float8_dynamic_scale_for_fsdp    : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.recipe_name                                 : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.mx.filter_fqns                                     : ['output'] (list)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.mx.mxfp8_dim1_cast_kernel_choice                   : triton (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.mx.recipe_name                                     : mxfp8_cublas (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   sink_level                                                         : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   stderr_sink_level                                                  : INFO (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   trainable                                                          : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.dataset                                                   : c4 (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.dataset_path                                              : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.debug_moe_force_load_balance                              : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.deterministic                                             : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.dtype                                                     : float32 (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.enable_cpu_offload                                        : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.gc_debug                                                  : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.gc_freq                                                   : 50 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.global_batch_size                                         : 512 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.local_batch_size                                          : 8 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.max_norm                                                  : 1.0 (float)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.mixed_precision_param                                     : bfloat16 (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.mixed_precision_reduce                                    : float32 (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.mock_data                                                 : True (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.seed                                                      : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.seq_len                                                   : 4096 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.steps                                                     : 10 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.dataset                                                 : c4_validation (str)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.dataset_path                                            : None (NoneType)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.enable                                                  : False (bool)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.freq                                                    : 10 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.local_batch_size                                        : 8 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.seq_len                                                 : 2048 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.steps                                                   : -1 (int)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----module_utils.py:230] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----train_runtime.py:148] : [Runtime] Applying setup patches...[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[------patch_runner.py:92] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[------patch_runner.py:93] : [Patch] Executing patches: backend=torchtitan, phase=setup, backend_version=0.1.0, primus_version=None, model=namespace(name='qwen3', flavor='30B-A3B', hf_assets_path='Qwen/Qwen3-30B-A3B', converters=['primus_turbo']), module=pre_trainer, platform=None, dry_run=False, enabled_ids=None[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[------------patch.py:115] : [Patch] ⊘ Skipped: torchtitan.primus_turbo.turbo_async_tp (condition not met)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[------------patch.py:115] : [Patch] ⊘ Skipped: torchtitan.primus_turbo.deepseek_v3_classic_attention (condition not met)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[------------patch.py:115] : [Patch] ⊘ Skipped: torchtitan.primus_turbo.moe_grouped_mm (condition not met)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[------------patch.py:115] : [Patch] ⊘ Skipped: torchtitan.metrics.wandb_env (condition not met)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----patch_runner.py:107] : [Patch] Pre-filtered 10 patches (out of 14 total) for torchtitan/setup[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----patch_runner.py:126] : [Patch] Applying torchtitan.torch.dcp_consolidate_fallback: Provide a fallback consolidate_safetensors_files_on_every_rank to avoid ImportError in older torch builds[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[dcp_consolidate_patches.py:44] : [Patch:torchtitan.torch.dcp_consolidate_fallback] Checking for consolidate_safetensors_files_on_every_rank in torch.distributed.checkpoint._consolidate_hf_safetensors...[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[dcp_consolidate_patches.py:51] : [Patch:torchtitan.torch.dcp_consolidate_fallback] consolidate_safetensors_files_on_every_rank available in torch.distributed.checkpoint._consolidate_hf_safetensors, no patch needed.[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.torch.dcp_consolidate_fallback (priority=50)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.embedding.amp_alignment: Align nn.Embedding outputs with AMP/autocast dtype[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--embedding_amp_patches.py:41] : [Patch:torchtitan.embedding.amp_alignment] Installing nn.Embedding AMP/mixed precision alignment patch...[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--embedding_amp_patches.py:63] : [Patch:torchtitan.embedding.amp_alignment] nn.Embedding.__init__ patched for AMP/mixed precision alignment.[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.embedding.amp_alignment (priority=50)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.torch.flex_attention_auxoutput: Ensure torch.nn.attention.flex_attention has an AuxOutput symbol[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-flex_attention_patches.py:45] : [Patch:torchtitan.torch.flex_attention_auxoutput] AuxOutput available, no patch needed.[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.torch.flex_attention_auxoutput (priority=50)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.logger: Redirect TorchTitan logger to Primus unified logger[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------logger_patches.py:52] : [Patch:torchtitan.logger] Monkey patching TorchTitan logger to use Primus unified logger...[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------logger_patches.py:63] : [Patch:torchtitan.logger] TorchTitan logger successfully redirected to Primus logger.[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.logger (priority=50)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.training.mock_hf_dataset: Enable mock HuggingFace dataset mode for TorchTitan[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---mock_dataset_patches.py:73] : [Patch:torchtitan.training.mock_hf_dataset] Enabling mock HuggingFace dataset mode.[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---mock_dataset_patches.py:93] : [Patch:torchtitan.training.mock_hf_dataset] Patched datasets.load_dataset successfully.[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.training.mock_hf_dataset (priority=50)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.model_override: Override TorchTitan model args dynamically via config[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[model_override_patches.py:204] : [Patch:torchtitan.model_override] Standard model config fields: {'tokenizer_path', 'hf_assets_path', 'name', 'flavor', 'converters', 'print_after_conversion'}[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[model_override_patches.py:213] : [Patch:torchtitan.model_override] No model override params provided (only standard config fields: ['tokenizer_path', 'hf_assets_path', 'name', 'flavor', 'converters', 'print_after_conversion']), skip patch.[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.model_override (priority=50)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.torch.pipelining_schedules_dualpipev: Ensure torch.distributed.pipelining.schedules.ScheduleDualPipeV exists, installing a fallback alias if necessary[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[pipelining_schedule_patches.py:47] : [Patch:torchtitan.torch.pipelining_schedules_dualpipev] ScheduleDualPipeV available, no patch needed.[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.torch.pipelining_schedules_dualpipev (priority=50)[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:126] : [Patch] Applying torchtitan.primus_turbo.turbo_attention: Use Primus-Turbo Attention kernels for supported models[0m
+[[32m20260601 07:40:15[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------attention_patches.py:36] : [Patch:torchtitan.primus_turbo.turbo_attention] Enabling Primus-Turbo Attention for LLaMA3/LLaMA4/DeepSeek-V3/Qwen3...[0m
+[[32m20260601 07:40:16[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------attention_patches.py:77] : [Patch:torchtitan.primus_turbo.turbo_attention] Primus-Turbo Attention successfully installed for LLaMA3, LLaMA4, DeepSeek-V3 and Qwen3.[0m
+[[32m20260601 07:40:16[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.primus_turbo.turbo_attention (priority=50)[0m
+[[32m20260601 07:40:16[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:16[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:126] : [Patch] Applying torchtitan.primus_turbo.turbo_float8_linear: Use Primus-Turbo FP8Linear and model converter[0m
+[[32m20260601 07:40:16[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------fp8_linear_patches.py:36] : [Patch:torchtitan.primus_turbo.turbo_float8_linear] Enabling Primus-Turbo FP8Linear and model converter...[0m
+[aiter] waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_aiter_enum
+[[32m20260601 07:40:17[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------------------aiter.py:48] : waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_aiter_enum[0m
+[aiter] import [module_aiter_enum] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_aiter_enum.so
+[[32m20260601 07:40:25[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------------------aiter.py:501] : import [module_aiter_enum] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_aiter_enum.so[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------fp8_linear_patches.py:52] : [Patch:torchtitan.primus_turbo.turbo_float8_linear] Primus-Turbo FP8Linear successfully installed.[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.primus_turbo.turbo_float8_linear (priority=50)[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:126] : [Patch] Applying torchtitan.primus_turbo.turbo_mx_linear: Use Primus-Turbo MXLinear and model converter[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------mx_linear_patches.py:36] : [Patch:torchtitan.primus_turbo.turbo_mx_linear] Enabling Primus-Turbo MXLinear and model converter...[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------mx_linear_patches.py:52] : [Patch:torchtitan.primus_turbo.turbo_mx_linear] Primus-Turbo MXLinear successfully installed.[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.primus_turbo.turbo_mx_linear (priority=50)[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:143] : [Patch] Applied 10/10 patches for torchtitan/setup: ['torchtitan.torch.dcp_consolidate_fallback', 'torchtitan.embedding.amp_alignment', 'torchtitan.torch.flex_attention_auxoutput', 'torchtitan.logger', 'torchtitan.training.mock_hf_dataset', 'torchtitan.model_override', 'torchtitan.torch.pipelining_schedules_dualpipev', 'torchtitan.primus_turbo.turbo_attention', 'torchtitan.primus_turbo.turbo_float8_linear', 'torchtitan.primus_turbo.turbo_mx_linear'][0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:146] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:312] : ================================================================================[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:313] : Setup started.[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:314] : ================================================================================[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:316] : ================================================================================[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:317] : Setup completed.[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:318] : ================================================================================[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:312] : ================================================================================[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:313] : Init started.[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:314] : ================================================================================[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------------config_utils.py:62] : Loaded and merged custom JobConfig from primus.backends.torchtitan.primus_turbo_extensions.config_extension[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mStarting job: Qwen 3 30B-A3B training[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][33m[1m[WARNING]  [0m[33m[1mENV[TORCH_NCCL_ASYNC_ERROR_HANDLING] = 1 will be overridden to 3 based on job config[0m
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------------------root.py:107] : Building 2-D device mesh with ['dp_shard_mod_ep', 'dp_shard_in_ep'], [1, 8][0m
+/opt/venv/lib/python3.12/site-packages/torch/distributed/device_mesh.py:603: UserWarning: Slicing a flattened dim from root mesh will be deprecated in PT 2.11. Users need to bookkeep the flattened mesh directly. 
+  sliced_mesh_layout = self._get_slice_mesh_layout(mesh_dim_names)
+[[32m20260601 07:40:26[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-----------------------root.py:64] : [GC] Initial GC collection took 0.00 seconds[0m
+[[32m20260601 07:40:46[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------------------root.py:104] : Loading tokenizer from tokenizer.json[0m
+[[32m20260601 07:40:46[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mPreparing c4 dataset from allenai/c4[0m
+[[32m20260601 07:40:46[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------mock_dataset_patches.py:83] : [Patch:torchtitan.training.mock_hf_dataset] load_dataset('allenai/c4') is mocked.[0m
+[[32m20260601 07:40:47[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mBuilding qwen3 30B-A3B with Qwen3ModelArgs(_enforced='This field is used to enforce all fields have defaults.', dim=2048, n_layers=48, n_heads=32, n_kv_heads=4, vocab_size=151936, head_dim=128, hidden_dim=6144, norm_eps=1e-06, rope_theta=1000000, qk_norm=True, max_seq_len=4096, depth_init=True, use_flex_attn=False, attn_mask_type='causal', eos_id=151645, enable_weight_tying=False, moe_enabled=True, moe_inter_dim=768, moe_args=MoEArgs(num_experts=128, num_shared_experts=0, score_func='softmax', route_norm=True, route_scale=1.0, score_before_experts=False, top_k=8, use_grouped_mm=True, load_balance_coeff=0.001, _debug_force_load_balance=False))[0m
+[[32m20260601 07:40:47[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mCUDA capacity: AMD Instinct MI350X VF with 287.69GiB memory[0m
+[[32m20260601 07:40:47[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mTotal parameter count: dense 1,528,510,464, sparse 29,003,612,160, active 3,353,032,704[0m
+[[32m20260601 07:40:47[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[34mModel qwen3 30B-A3B [31msize: 30,532,122,624 total parameters[39m[0m
+[[32m20260601 07:40:47[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mCompiling the loss function with torch.compile[0m
+/opt/venv/lib/python3.12/site-packages/torch/distributed/device_mesh.py:603: UserWarning: Slicing a flattened dim from root mesh will be deprecated in PT 2.11. Users need to bookkeep the flattened mesh directly. 
+  sliced_mesh_layout = self._get_slice_mesh_layout(mesh_dim_names)
+[[32m20260601 07:40:47[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mApplied selective activation checkpointing to the model[0m
+[[32m20260601 07:40:47[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mCompiling each TransformerBlock with torch.compile[0m
+[[32m20260601 07:40:47[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mApplied FSDP to the model[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mPeak FLOPS used for computing MFU: 2.300e+15[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mCUDA memory usage for model: 14.24GiB(4.95%)[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][33m[1m[WARNING]  [0m[33m[1m[-----------------------root.py:92] : model.safetensors.index.json not found at hf_assets_path: /scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mMixed precision training is handled by fully_shard[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mTrainer is initialized with local batch size 8, global batch size 512, gradient accumulation steps 8, sequence length 4096, total steps 10 (warmup 2)[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:316] : ================================================================================[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:317] : Init completed.[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:318] : ================================================================================[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:148] : [Runtime] Applying before_train patches...[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------------patch_runner.py:92] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------------patch_runner.py:93] : [Patch] Executing patches: backend=torchtitan, phase=before_train, backend_version=0.1.0, primus_version=None, model=namespace(name='qwen3', flavor='30B-A3B', hf_assets_path='Qwen/Qwen3-30B-A3B', converters=['primus_turbo']), module=pre_trainer, platform=None, dry_run=False, enabled_ids=None[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:107] : [Patch] Pre-filtered 0 patches (out of 0 total) for torchtitan/before_train[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:143] : [Patch] Applied 0/0 patches for torchtitan/before_train: [][0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:146] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:312] : ================================================================================[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:313] : Training started.[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:314] : ================================================================================[0m
+[[32m20260601 07:40:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mTraining starts at step 1[0m
+/opt/venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+  torch._dynamo.utils.warn_once(msg)
+[aiter] waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd
+[[32m20260601 07:40:49[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------------------aiter.py:48] : waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_fmha_v3_fwd[0m
+[aiter] import [module_fmha_v3_fwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_fmha_v3_fwd.so
+[[32m20260601 07:41:14[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------------------aiter.py:501] : import [module_fmha_v3_fwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_fmha_v3_fwd.so[0m
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float | typing.SupportsIndex, softmax_scale: float | typing.SupportsIndex, is_causal: bool, window_size_left: int | typing.SupportsIndex, window_size_right: int | typing.SupportsIndex, return_softmax_lse: bool, return_dropout_randval: bool, how_v3_bf16_cvt: int | typing.SupportsIndex, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor]
+[[32m20260601 07:41:14[0m][[36mrank-0/8[0m][33m[1m[WARNING]  [0m[33m[1m[---------------------aiter.py:953] : type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float | typing.SupportsIndex, softmax_scale: float | typing.SupportsIndex, is_causal: bool, window_size_left: int | typing.SupportsIndex, window_size_right: int | typing.SupportsIndex, return_softmax_lse: bool, return_dropout_randval: bool, how_v3_bf16_cvt: int | typing.SupportsIndex, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor][0m
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16_causal.co GetFunction: _ZN5aiter26fmha_fwd_hd128_bf16_causalE Success
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16_causal.co GetFunction: _ZN5aiter26fmha_fwd_hd128_bf16_causalE Success
+[aiter] waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[[32m20260601 07:41:22[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[----------------------aiter.py:48] : waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd[0m
+[aiter] import [module_fmha_v3_bwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_fmha_v3_bwd.so
+[[32m20260601 07:41:48[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------------------aiter.py:501] : import [module_fmha_v3_bwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_fmha_v3_bwd.so[0m
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float | typing.SupportsIndex, softmax_scale: float | typing.SupportsIndex, is_causal: bool, window_size_left: int | typing.SupportsIndex, window_size_right: int | typing.SupportsIndex, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int | typing.SupportsIndex, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor]
+[[32m20260601 07:41:48[0m][[36mrank-0/8[0m][33m[1m[WARNING]  [0m[33m[1m[---------------------aiter.py:953] : type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float | typing.SupportsIndex, softmax_scale: float | typing.SupportsIndex, is_causal: bool, window_size_left: int | typing.SupportsIndex, window_size_right: int | typing.SupportsIndex, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int | typing.SupportsIndex, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor][0m
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_bwd/bwd_hd128_odo_bf16.co GetFunction: _ZN5aiter23fmha_bwd_hd128_odo_bf16E Success
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_bwd/bwd_hd128_bf16_causal_br_a16_psskddv.co GetFunction: _ZN5aiter41fmha_bwd_hd128_bf16_causal_br_a16_psskddvE Success
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_bwd/bwd_hd128_dq_shuffle.co GetFunction: _ZN5aiter25fmha_bwd_hd128_dq_shuffleE Success
+/opt/venv/lib/python3.12/site-packages/torch/distributed/device_mesh.py:603: UserWarning: Slicing a flattened dim from root mesh will be deprecated in PT 2.11. Users need to bookkeep the flattened mesh directly. 
+  sliced_mesh_layout = self._get_slice_mesh_layout(mesh_dim_names)
+[[32m20260601 07:42:29[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  1  [32mloss: 12.0120  [38;2;180;60;0mgrad_norm: 69.8448  [38;2;54;234;195mmemory: 82.27GiB(28.60%)  [34mtps: 2,549  [36mtflops: 58.84  [35mmfu: 2.56%[39m[0m
+[[32m20260601 07:42:29[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mSynchronizing and adjusting timeout for all ProcessGroups to 0:01:40[0m
+[[32m20260601 07:43:18[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  2  [32mloss:  7.4302  [38;2;180;60;0mgrad_norm: 70.3172  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 5,361  [36mtflops: 123.74  [35mmfu: 5.38%[39m[0m
+[[32m20260601 07:44:10[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  3  [32mloss: 15.1895  [38;2;180;60;0mgrad_norm: 54.6076  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 5,107  [36mtflops: 117.89  [35mmfu: 5.13%[39m[0m
+[[32m20260601 07:45:05[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  4  [32mloss:  9.5178  [38;2;180;60;0mgrad_norm: 26.4486  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 4,738  [36mtflops: 109.36  [35mmfu: 4.75%[39m[0m
+[[32m20260601 07:45:59[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  5  [32mloss:  6.9940  [38;2;180;60;0mgrad_norm: 16.8028  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 4,856  [36mtflops: 112.08  [35mmfu: 4.87%[39m[0m
+[[32m20260601 07:46:34[0m][[36mrank-0/8[0m][33m[1m[WARNING]  [0m[33m[1mDataset c4 is being re-looped[0m
+[[32m20260601 07:46:54[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  6  [32mloss:  5.6919  [38;2;180;60;0mgrad_norm: 14.1660  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 4,743  [36mtflops: 109.47  [35mmfu: 4.76%[39m[0m
+[[32m20260601 07:47:49[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  7  [32mloss:  5.0166  [38;2;180;60;0mgrad_norm: 12.0780  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 4,788  [36mtflops: 110.51  [35mmfu: 4.80%[39m[0m
+[[32m20260601 07:48:44[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  8  [32mloss:  4.4700  [38;2;180;60;0mgrad_norm: 12.2407  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 4,749  [36mtflops: 109.61  [35mmfu: 4.77%[39m[0m
+[[32m20260601 07:49:39[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep:  9  [32mloss:  3.8993  [38;2;180;60;0mgrad_norm: 11.1908  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 4,799  [36mtflops: 110.77  [35mmfu: 4.82%[39m[0m
+[[32m20260601 07:50:34[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[31mstep: 10  [32mloss:  3.4659  [38;2;180;60;0mgrad_norm:  9.9058  [38;2;54;234;195mmemory: 109.22GiB(37.96%)  [34mtps: 4,791  [36mtflops: 110.60  [35mmfu: 4.81%[39m[0m
+[[32m20260601 07:50:34[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mSleeping 2 seconds for other ranks to complete[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1mTraining completed[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:316] : ================================================================================[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:317] : Training completed.[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:318] : ================================================================================[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:148] : [Runtime] Applying after_train patches...[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------------patch_runner.py:92] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[---------------patch_runner.py:93] : [Patch] Executing patches: backend=torchtitan, phase=after_train, backend_version=0.1.0, primus_version=None, model=namespace(name='qwen3', flavor='30B-A3B', hf_assets_path='Qwen/Qwen3-30B-A3B', converters=['primus_turbo']), module=pre_trainer, platform=None, dry_run=False, enabled_ids=None[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:107] : [Patch] Pre-filtered 0 patches (out of 0 total) for torchtitan/after_train[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:143] : [Patch] Applied 0/0 patches for torchtitan/after_train: [][0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:146] : --------------------------------------------------------------------------------[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:312] : ================================================================================[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:313] : Cleanup started.[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:314] : ================================================================================[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:316] : ================================================================================[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:317] : Cleanup completed.[0m
+[[32m20260601 07:50:36[0m][[36mrank-0/8[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:318] : ================================================================================[0m
+[rank0]:[W601 07:50:37.455095592 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
