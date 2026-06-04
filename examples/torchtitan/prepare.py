@@ -175,19 +175,19 @@ def main():
     tokenizer_file = local_dir / "tokenizer.json"
 
     if need_download:
-        # Remote repo_id case — download via Titan script
-        hf_token = os.environ.get("HF_TOKEN")
-        if not hf_token:
-            log_error_and_exit("HF_TOKEN not set. Please export HF_TOKEN before running prepare.")
+        # Remote repo_id case. Reuse an existing derived local cache before
+        # requiring HF_TOKEN to download from Hugging Face.
+        if tokenizer_file.exists():
+            log_info(f"Tokenizer assets already exist: {tokenizer_file}")
+        elif get_node_rank() == 0:
+            hf_token = os.environ.get("HF_TOKEN")
+            if not hf_token:
+                log_error_and_exit("HF_TOKEN not set. Please export HF_TOKEN before running prepare.")
 
-        if get_node_rank() == 0:
-            if not tokenizer_file.exists():
-                log_info(f"Downloading HF assets from repo={repo_id} into {local_dir} ...")
-                parent_dir = local_dir.parent
-                parent_dir.mkdir(parents=True, exist_ok=True)
-                run_titan_hf_download(torchtitan_path, repo_id, parent_dir, hf_token)
-            else:
-                log_info(f"Tokenizer assets already exist: {tokenizer_file}")
+            log_info(f"Downloading HF assets from repo={repo_id} into {local_dir} ...")
+            parent_dir = local_dir.parent
+            parent_dir.mkdir(parents=True, exist_ok=True)
+            run_titan_hf_download(torchtitan_path, repo_id, parent_dir, hf_token)
         else:
             # Other ranks wait until the file is available
             log_info(f"[rank{get_node_rank()}] waiting for tokenizer download ...")

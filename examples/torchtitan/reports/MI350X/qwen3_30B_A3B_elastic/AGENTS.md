@@ -1,0 +1,11 @@
+- Run elastic training with TorchFT for Qwen3 30B A3B with 2 replicas on 2 different nodes, each replica use 4 GPUs. To explain elastic training: Across Replica Groups, TorchFT’s Fault Tolerant DDP synchronizes gradients between independent replica groups. Each replica group maintains a complete copy of the model and can continue training independently if other groups fail. When all groups are healthy, they synchronize gradients to ensure consistent model updates. When a group fails, the remaining groups continue training without waiting, and the failed group can rejoin later by synchronizing its state from a healthy peer.
+
+- Result should be stored in a newly created sub-directory in this directory
+- Node 0 is vu (current node), node 1 is son-mi350x8 which can ssh from this node. Use GPU 0,1,2,3 on each node if the prompt doesn't mention anything about which GPUs should be used
+- Each replica should run using config in the yaml file provided in `qwen3_30B_A3B-pretrain-1node.yaml` in the same directory of this file
+- Verify the behaviors of this run is correct by:
+    - Launch a replica on 1 node, train some steps
+    - Launch another replica on another node. After it joined, verify if the training progress is the same in both replicas. Make both replicas train in minimum 10 steps. Each step in both replicas should now return same loss 
+    - Try to kill a replica, then verify if another replica still train normally in minimum 10 steps.
+    - Rejoin the killed replica, then verify if the training progress is the same in both replicas. Make both replicas train in minimum 10 steps.
+- After finish running, delete the directories that is not related to the final result (failed attempt)

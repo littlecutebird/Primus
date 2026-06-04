@@ -205,6 +205,16 @@ docker_podman_proxy run --rm \
     --env REBUILD_UEP \
     --env USING_UEP \
     --env HIP_VISIBLE_DEVICES \
+    --env TORCHFT_LIGHTHOUSE \
+    --env TORCHFT_HOSTNAME \
+    --env TORCHFT_STORE_ADDR \
+    --env TORCHFT_STORE_PORT \
+    --env TORCHFT_MANAGER_PORT \
+    --env TORCHTITAN_FT_DEBUG_RUN_ID \
+    --env TORCHTITAN_FT_DEBUG_TENSOR_ROWS \
+    --env TORCHTITAN_FT_DEBUG_TENSOR_COLS \
+    --env RUST_LOG \
+    --env RUST_BACKTRACE \
     "${ENV_ARGS[@]}" \
     --ulimit core=0:0 \
     --ipc=host --network=host \
