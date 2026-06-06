@@ -66,7 +66,7 @@ docker run -d --rm \
     --fault_tolerance.process_group_timeout_ms 120000 \
     --checkpoint.folder '$RUN_ROOT/checkpoints/r0_vu' \
     --checkpoint.enable_ft_dataloader_checkpoints false \
-    --training.steps 50 \
+    --training.steps 200 \
     > '$RUN_ROOT/logs/r0_vu.console.log' 2>&1" \
   > "$RUN_ROOT/pids/r0_vu.container.id"
 

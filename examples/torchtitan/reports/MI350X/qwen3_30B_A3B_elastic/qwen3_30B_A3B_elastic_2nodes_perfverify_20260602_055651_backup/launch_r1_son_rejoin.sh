@@ -3,34 +3,30 @@ set -euo pipefail
 
 cd /scratch/longnguyen37/Primus
 
-RUN_ROOT=/scratch/longnguyen37/Primus/examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B_elastic_2nodes_ibnccl_localsgd_20260602_071548
+RUN_ROOT=/scratch/longnguyen37/Primus/examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B_elastic_2nodes_perfverify_20260602_055651
 EXP_PATH=examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B-pretrain-1node.yaml
 
-mkdir -p "$RUN_ROOT/logs" "$RUN_ROOT/pids" "$RUN_ROOT/checkpoints/r1_son"
+mkdir -p "$RUN_ROOT/logs" "$RUN_ROOT/pids" "$RUN_ROOT/checkpoints/r1_son_rejoin"
 
 export DOCKER_IMAGE=rocm/primus:v26.2
-export CONTAINER_NAME=primus-ft-qwen3-30b-a3b-2node-ibnccl-localsgd-r1-son-20260602-071548
+export CONTAINER_NAME=primus-ft-qwen3-30b-a3b-2node-perfverify-r1-son-rejoin-20260602-055651
 export EXP="$EXP_PATH"
 export DATA_PATH=/scratch/longnguyen37/Primus/data
 export TORCHTITAN_PATH=/scratch/longnguyen37/Primus/third_party/torchtitan
-export TRAIN_LOG="$RUN_ROOT/logs/r1_son.train.log"
+export TRAIN_LOG="$RUN_ROOT/logs/r1_son_rejoin.train.log"
 export MASTER_ADDR=10.130.0.2
-export MASTER_PORT=15232
+export MASTER_PORT=13233
 export NNODES=1
 export NODE_RANK=0
 export GPUS_PER_NODE=4
 export HIP_VISIBLE_DEVICES=0,1,2,3
 export GLOO_SOCKET_IFNAME=eth1
 export NCCL_SOCKET_IFNAME=eth1
-export USING_AINIC=1
-export NCCL_IB_GID_INDEX=0
-export NCCL_DEBUG=INFO
-export NCCL_DEBUG_SUBSYS=INIT,NET
-export TORCHFT_LIGHTHOUSE=http://10.130.0.13:29851
+export TORCHFT_LIGHTHOUSE=http://10.130.0.13:29831
 export TORCHFT_HOSTNAME=10.130.0.2
 export TORCHFT_STORE_ADDR=10.130.0.2
-export TORCHFT_STORE_PORT=15232
-export TORCHFT_MANAGER_PORT=15332
+export TORCHFT_STORE_PORT=13233
+export TORCHFT_MANAGER_PORT=13333
 
 docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
 
@@ -46,10 +42,6 @@ docker run -d --rm \
   --env HIP_VISIBLE_DEVICES \
   --env GLOO_SOCKET_IFNAME \
   --env NCCL_SOCKET_IFNAME \
-  --env USING_AINIC \
-  --env NCCL_IB_GID_INDEX \
-  --env NCCL_DEBUG \
-  --env NCCL_DEBUG_SUBSYS \
   --env TORCHFT_LIGHTHOUSE \
   --env TORCHFT_HOSTNAME \
   --env TORCHFT_STORE_ADDR \
@@ -71,15 +63,12 @@ docker run -d --rm \
     --fault_tolerance.replica_id 1 \
     --fault_tolerance.group_size 2 \
     --fault_tolerance.min_replica_size 1 \
-    --fault_tolerance.process_group nccl \
-    --fault_tolerance.semi_sync_method local_sgd \
-    --fault_tolerance.sync_steps 5 \
     --fault_tolerance.process_group_timeout_ms 120000 \
-    --checkpoint.folder '$RUN_ROOT/checkpoints/r1_son' \
+    --checkpoint.folder '$RUN_ROOT/checkpoints/r1_son_rejoin' \
     --checkpoint.enable_ft_dataloader_checkpoints false \
-    --training.steps 140 \
-    > '$RUN_ROOT/logs/r1_son.console.log' 2>&1" \
-  > "$RUN_ROOT/pids/r1_son.container.id"
+    --training.steps 50 \
+    > '$RUN_ROOT/logs/r1_son_rejoin.console.log' 2>&1" \
+  > "$RUN_ROOT/pids/r1_son_rejoin.container.id"
 
-echo "$CONTAINER_NAME" > "$RUN_ROOT/pids/r1_son.container.name"
-echo "started r1 container $CONTAINER_NAME"
+echo "$CONTAINER_NAME" > "$RUN_ROOT/pids/r1_son_rejoin.container.name"
+echo "started r1 rejoin container $CONTAINER_NAME"
