@@ -4,7 +4,6 @@ build
 .coverage_*
 *.egg-info
 *~
-logs
 .vscode
 local/
 .gitmodules

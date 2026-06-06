@@ -1,0 +1,549 @@
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] ==========Training cluster info==========
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] MASTER_ADDR: 10.130.0.2
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] MASTER_PORT: 13232
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NNODES: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NODE_RANK: 0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] GPUS_PER_NODE: 4
+
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Pip installing required packages ...
+
+[notice] A new release of pip is available: 26.0.1 -> 26.1.2
+[notice] To update, run: pip install --upgrade pip
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] FAULT_TOLERANCE_VALUE: true
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Installing requirements-torchft.txt ...
+
+[notice] A new release of pip is available: 26.0.1 -> 26.1.2
+[notice] To update, run: pip install --upgrade pip
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] ==========Training info==========
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] EXP: examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B-pretrain-1node.yaml
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] EXP: 
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] TRAIN_LOG: /scratch/longnguyen37/Primus/examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B_elastic_2nodes_perfverify_20260602_055651/logs/r1_son.train.log
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] PRIMUS_PATH: /scratch/longnguyen37/Primus
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] DATA_PATH: /scratch/longnguyen37/Primus/data
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] HF_HOME: /scratch/longnguyen37/Primus/data/huggingface
+
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] ==========NCCL and Network Settings==========
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NCCL_DEBUG: 
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NCCL_CHECKS_DISABLE: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NCCL_IB_GID_INDEX: 3
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NCCL_CROSS_NIC: 0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NCCL_IB_HCA: ionic_0:1,ionic_1:1,ionic_2:1,ionic_3:1,ionic_4:1,ionic_5:1,ionic_6:1,ionic_7:1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NCCL_SOCKET_IFNAME: eth1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] GLOO_SOCKET_IFNAME: eth1
+
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] ==========AMD-specific GPU optimizations==========
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] HSA_ENABLE_SDMA: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] HSA_NO_SCRATCH_RECLAIM: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] RCCL_MSCCL_ENABLE: 0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] RCCL_MSCCLPP_ENABLE: 0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] RCCL_MSCCLPP_FORCE_ENABLE: 0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] RCCL_MSCCLPP_THRESHOLD: 1073741824
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] MSCCLPP_DISABLE_CHANNEL_CACHE: FALSE
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] TORCH_NCCL_USE_TENSOR_REGISTER_ALLOCATOR_HOOK: 0
+
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Skip Primus Turbo rebuild. REBUILD_PRIMUS_TURBO=0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Skip UCCL rebuild. REBUILD_UEP=0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] USING_UEP is disabled. PRIMUS_TURBO_MOE_DISPATCH_COMBINE_BACKEND set to TURBO
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] ==========Performance tuning==========
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] GPU_MAX_HW_QUEUES: 2
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] HSA_KERNARG_POOL_SIZE: 
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] ENABLE_NUMA_BINDING: 0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] CUDA_DEVICE_MAX_CONNECTIONS: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] TORCH_NCCL_HIGH_PRIORITY: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] CUDA_DEVICE_MAX_CONNECTIONS: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] TORCH_NCCL_HIGH_PRIORITY: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NCCL_PXN_DISABLE: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NCCL_P2P_NET_CHUNKSIZE: 524288
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NVTE_CK_USES_BWD_V3: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NVTE_USE_CAST_TRANSPOSE_TRITON: 1
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] NVTE_USE_OPTIMIZED_HIPIFIED_CAST_TRANSPOSE: 0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] PRIMUS_TURBO_ATTN_V3_ATOMIC_FP32: 0
+
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Skip bnxt rebuild. REBUILD_BNXT=0, PATH_TO_BNXT_TAR_PACKAGE=
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] disable hipblaslt tuning by default to fix torch profiler issue in TE
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Running backend prepare: /scratch/longnguyen37/Primus/examples/torchtitan/prepare.py
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] ========== Prepare Torchtitan dataset ==========
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] PRIMUS_PATH: /scratch/longnguyen37/Primus
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] DATA_PATH: /scratch/longnguyen37/Primus/data
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] EXP: /scratch/longnguyen37/Primus/examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B-pretrain-1node.yaml
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] BACKEND_PATH: None
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] PATCH-ARGS: /tmp/primus_patch_args.rCJ3WA.yaml
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] TORCHTITAN_PATH found in environment: /scratch/longnguyen37/Primus/third_party/torchtitan
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Installing TorchTitan in editable mode via pip (path: /scratch/longnguyen37/Primus/third_party/torchtitan)
+
+[notice] A new release of pip is available: 26.0.1 -> 26.1.2
+[notice] To update, run: pip install --upgrade pip
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Resolved HF repo_id=Qwen/Qwen3-30B-A3B, local_dir=/scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Tokenizer assets already exist: /scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B/tokenizer.json
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Loading patch args from /tmp/primus_patch_args.rCJ3WA.yaml
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Patched TRAIN args:  --model.hf_assets_path /scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B   --backend_path /scratch/longnguyen37/Primus/third_party/torchtitan
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Patched TORCHRUN args:  --local-ranks-filter 0
+[NODE-0(son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1)] [INFO] Launching distributed training with command: torchrun --nproc_per_node 4 --nnodes 1 --node_rank 0 --master_addr 10.130.0.2 --master_port 13232  --local-ranks-filter 0  primus/cli/main.py train pretrain --config examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B-pretrain-1node.yaml  --model.hf_assets_path /scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B   --backend_path /scratch/longnguyen37/Primus/third_party/torchtitan --fault_tolerance.enable --fault_tolerance.replica_id 1 --fault_tolerance.group_size 2 --fault_tolerance.min_replica_size 1 --fault_tolerance.process_group_timeout_ms 120000 --checkpoint.folder /scratch/longnguyen37/Primus/examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B_elastic_2nodes_perfverify_20260602_055651/checkpoints/r1_son --checkpoint.enable_ft_dataloader_checkpoints false --training.steps 200
+W0606 04:17:49.486000 137 torch/distributed/run.py:852] 
+W0606 04:17:49.486000 137 torch/distributed/run.py:852] *****************************************
+W0606 04:17:49.486000 137 torch/distributed/run.py:852] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0606 04:17:49.486000 137 torch/distributed/run.py:852] *****************************************
+[Primus:Runtime] Applying CLI overrides: {'model': {'hf_assets_path': '/scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B'}, 'fault_tolerance': {'enable': True, 'replica_id': 1, 'group_size': 2, 'min_replica_size': 1, 'process_group_timeout_ms': 120000}, 'checkpoint': {'folder': '/scratch/longnguyen37/Primus/examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B_elastic_2nodes_perfverify_20260602_055651/checkpoints/r1_son', 'enable_ft_dataloader_checkpoints': False}, 'training': {'steps': 200}}
+[Primus:Env] HF_HOME already set: /scratch/longnguyen37/Primus/data/huggingface
+[Primus:Env] rank=0, world_size=4, local_rank=0, master=10.130.0.2:13232
+[[32m20260606 04:17:50[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------datasets.py:54] : PyTorch version 2.10.0a0+git449b176 available.[0m
+[[32m20260606 04:17:50[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[backend_registry.py:119] : [Primus:BackendRegistry] lazy-load backend='torchtitan' module='primus.backends.torchtitan'[0m
+[[32m20260606 04:17:50[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--backend_adapter.py:68] : [Primus:torchtitan] sys.path.insert → /scratch/longnguyen37/Primus/third_party/torchtitan[0m
+[[32m20260606 04:17:50[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--backend_adapter.py:46] : [Primus:torchtitan] Backend prepared[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[torchtitan_adapter.py:87] : [Primus:TorchTitanAdapter] Converted Primus module params → TorchTitan args[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----train_runtime.py:148] : [Runtime] Applying build_args patches...[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------patch_runner.py:92] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------patch_runner.py:93] : [Patch] Executing patches: backend=torchtitan, phase=build_args, backend_version=0.1.0, primus_version=None, model=namespace(name='qwen3', flavor='30B-A3B', hf_assets_path='Qwen/Qwen3-30B-A3B', converters=['primus_turbo']), module=pre_trainer, platform=None, dry_run=False, enabled_ids=None[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----patch_runner.py:107] : [Patch] Pre-filtered 0 patches (out of 0 total) for torchtitan/build_args[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----patch_runner.py:143] : [Patch] Applied 0/0 patches for torchtitan/build_args: [][0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----patch_runner.py:146] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:210] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:220] : Final backend args (after patches): (148 parameters)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.early_stop                                   : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.memory_budget                                : 0.5 (float)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.mode                                         : selective (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.per_op_sac_force_recompute_mm_shapes_by_fqns : ['moe.router.gate'] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.selective_ac_option                          : op (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   activation_checkpoint.visualize_memory_budget_pareto               : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.async_mode                                              : disabled (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.create_seed_checkpoint                                  : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.enable                                                  : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.enable_first_step_checkpoint                            : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.enable_ft_dataloader_checkpoints                        : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.exclude_from_loading                                    : [] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.export_dtype                                            : float16 (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.folder                                                  : /scratch/longnguyen37/Primus/examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B_elastic_2nodes_perfverify_20260602_055651/checkpoints/r1_son (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.initial_load_in_hf                                      : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.initial_load_in_hf_quantized                            : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.initial_load_model_only                                 : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.initial_load_path                                       : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.interval                                                : 500 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.keep_latest_k                                           : 10 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.last_save_in_hf                                         : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.last_save_model_only                                    : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.load_only                                               : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   checkpoint.load_step                                               : -1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.init_timeout_seconds                                          : 300 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.save_traces_file_prefix                                       : rank_ (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.save_traces_folder                                            : comm_traces (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.trace_buf_size                                                : 20000 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   comm.train_timeout_seconds                                         : 100 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   compile.backend                                                    : inductor (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   compile.components                                                 : ['model', 'loss'] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   compile.enable                                                     : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   experimental.custom_args_module                                    : primus.backends.torchtitan.primus_turbo_extensions.config_extension (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   experimental.custom_import                                         :  (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.enable                                             : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.group_size                                         : 2 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.min_replica_size                                   : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.process_group                                      : gloo (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.process_group_timeout_ms                           : 120000 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.replica_id                                         : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   fault_tolerance.semi_sync_method                                   : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   file_sink_level                                                    : DEBUG (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.config_file                                                    : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.custom_config_module                                           :  (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.description                                                    : Qwen 3 30B-A3B training (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.dump_folder                                                    : examples/torchtitan/reports/MI350X/qwen3_30B_A3B (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   job.print_config                                                   : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   lr_scheduler.decay_ratio                                           : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   lr_scheduler.decay_type                                            : linear (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   lr_scheduler.min_lr_factor                                         : 0.0 (float)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   lr_scheduler.warmup_steps                                          : 2 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   memory_estimation.disable_fake_mode                                : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   memory_estimation.enable                                           : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.disable_color_printing                                     : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.enable_tensorboard                                         : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.enable_wandb                                               : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.log_freq                                                   : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.save_for_all_ranks                                         : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   metrics.save_tb_folder                                             : tb (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.converters                                                   : ['primus_turbo'] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.flavor                                                       : 30B-A3B (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.hf_assets_path                                               : /scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.name                                                         : qwen3 (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.print_after_conversion                                       : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   model.tokenizer_path                                               : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.beta1                                                    : 0.9 (float)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.beta2                                                    : 0.95 (float)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.early_step_in_backward                                   : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.eps                                                      : 1e-08 (float)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.implementation                                           : fused (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.lr                                                       : 0.0003 (float)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.name                                                     : AdamW (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   optimizer.weight_decay                                             : 0.1 (float)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.context_parallel_degree                                : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.context_parallel_rotate_method                         : allgather (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.data_parallel_replicate_degree                         : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.data_parallel_shard_degree                             : 4 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.disable_loss_parallel                                  : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.enable_async_tensor_parallel                           : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.enable_compiled_autograd                               : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.expert_parallel_degree                                 : 4 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.expert_tensor_parallel_degree                          : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.fsdp_reshard_after_forward                             : default (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.module_fqns_per_model_part                             : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_degree                               : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_first_stage_less_layers              : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_last_stage_less_layers               : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_layers_per_stage                     : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_microbatch_size                      : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_schedule                             : 1F1B (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_schedule_csv                         :  (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.pipeline_parallel_split_points                         : [] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   parallelism.tensor_parallel_degree                                 : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.enable_attention_float8                               : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.enable_embedding_autocast                             : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.enable_primus_turbo                                   : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_classic_attention                                 : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_moe_fp8                                           : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_async_tp                                    : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_attention                                   : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_float8_linear                               : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_grouped_mm                                  : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   primus_turbo.use_turbo_mx_linear                                   : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.enable_memory_snapshot                                   : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.enable_profiling                                         : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.profile_freq                                             : 10 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.profiler_active                                          : 1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.profiler_warmup                                          : 3 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.save_memory_snapshot_folder                              : memory_snapshot (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   profiling.save_traces_folder                                       : profile_4gpus (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.grouped_mm.float8.fqns                                    : [] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.grouped_mm.mx.fqns                                        : [] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.grouped_mm.mx.recipe_name                                 : mxfp8 (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.emulate                                     : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.enable_fsdp_float8_all_gather               : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.filter_fqns                                 : [] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.precompute_float8_dynamic_scale_for_fsdp    : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.float8.recipe_name                                 : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.mx.filter_fqns                                     : ['output'] (list)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.mx.mxfp8_dim1_cast_kernel_choice                   : triton (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   quantize.linear.mx.recipe_name                                     : mxfp8_cublas (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   sink_level                                                         : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   stderr_sink_level                                                  : INFO (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   trainable                                                          : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.dataset                                                   : c4 (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.dataset_path                                              : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.debug_moe_force_load_balance                              : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.deterministic                                             : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.dtype                                                     : float32 (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.enable_cpu_offload                                        : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.gc_debug                                                  : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.gc_freq                                                   : 50 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.global_batch_size                                         : -1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.local_batch_size                                          : 8 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.max_norm                                                  : 1.0 (float)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.mixed_precision_param                                     : bfloat16 (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.mixed_precision_reduce                                    : float32 (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.mock_data                                                 : True (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.seed                                                      : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.seq_len                                                   : 4096 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   training.steps                                                     : 200 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.dataset                                                 : c4_validation (str)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.dataset_path                                            : None (NoneType)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.enable                                                  : False (bool)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.freq                                                    : 10 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.local_batch_size                                        : 8 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.seq_len                                                 : 2048 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:227] :   validation.steps                                                   : -1 (int)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----module_utils.py:230] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----train_runtime.py:148] : [Runtime] Applying setup patches...[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------patch_runner.py:92] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------patch_runner.py:93] : [Patch] Executing patches: backend=torchtitan, phase=setup, backend_version=0.1.0, primus_version=None, model=namespace(name='qwen3', flavor='30B-A3B', hf_assets_path='Qwen/Qwen3-30B-A3B', converters=['primus_turbo']), module=pre_trainer, platform=None, dry_run=False, enabled_ids=None[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------patch.py:115] : [Patch] ⊘ Skipped: torchtitan.primus_turbo.turbo_async_tp (condition not met)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------patch.py:115] : [Patch] ⊘ Skipped: torchtitan.primus_turbo.deepseek_v3_classic_attention (condition not met)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------patch.py:115] : [Patch] ⊘ Skipped: torchtitan.primus_turbo.moe_grouped_mm (condition not met)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------patch.py:115] : [Patch] ⊘ Skipped: torchtitan.metrics.wandb_env (condition not met)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----patch_runner.py:107] : [Patch] Pre-filtered 10 patches (out of 14 total) for torchtitan/setup[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----patch_runner.py:126] : [Patch] Applying torchtitan.torch.dcp_consolidate_fallback: Provide a fallback consolidate_safetensors_files_on_every_rank to avoid ImportError in older torch builds[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[dcp_consolidate_patches.py:44] : [Patch:torchtitan.torch.dcp_consolidate_fallback] Checking for consolidate_safetensors_files_on_every_rank in torch.distributed.checkpoint._consolidate_hf_safetensors...[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[dcp_consolidate_patches.py:51] : [Patch:torchtitan.torch.dcp_consolidate_fallback] consolidate_safetensors_files_on_every_rank available in torch.distributed.checkpoint._consolidate_hf_safetensors, no patch needed.[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.torch.dcp_consolidate_fallback (priority=50)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.embedding.amp_alignment: Align nn.Embedding outputs with AMP/autocast dtype[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--embedding_amp_patches.py:41] : [Patch:torchtitan.embedding.amp_alignment] Installing nn.Embedding AMP/mixed precision alignment patch...[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--embedding_amp_patches.py:63] : [Patch:torchtitan.embedding.amp_alignment] nn.Embedding.__init__ patched for AMP/mixed precision alignment.[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.embedding.amp_alignment (priority=50)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.torch.flex_attention_auxoutput: Ensure torch.nn.attention.flex_attention has an AuxOutput symbol[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-flex_attention_patches.py:45] : [Patch:torchtitan.torch.flex_attention_auxoutput] AuxOutput available, no patch needed.[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.torch.flex_attention_auxoutput (priority=50)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.logger: Redirect TorchTitan logger to Primus unified logger[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------logger_patches.py:52] : [Patch:torchtitan.logger] Monkey patching TorchTitan logger to use Primus unified logger...[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------logger_patches.py:63] : [Patch:torchtitan.logger] TorchTitan logger successfully redirected to Primus logger.[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.logger (priority=50)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.training.mock_hf_dataset: Enable mock HuggingFace dataset mode for TorchTitan[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---mock_dataset_patches.py:73] : [Patch:torchtitan.training.mock_hf_dataset] Enabling mock HuggingFace dataset mode.[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---mock_dataset_patches.py:93] : [Patch:torchtitan.training.mock_hf_dataset] Patched datasets.load_dataset successfully.[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.training.mock_hf_dataset (priority=50)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.model_override: Override TorchTitan model args dynamically via config[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[model_override_patches.py:204] : [Patch:torchtitan.model_override] Standard model config fields: {'hf_assets_path', 'name', 'converters', 'tokenizer_path', 'print_after_conversion', 'flavor'}[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[model_override_patches.py:213] : [Patch:torchtitan.model_override] No model override params provided (only standard config fields: ['hf_assets_path', 'name', 'converters', 'tokenizer_path', 'print_after_conversion', 'flavor']), skip patch.[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.model_override (priority=50)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------patch_runner.py:126] : [Patch] Applying torchtitan.torch.pipelining_schedules_dualpipev: Ensure torch.distributed.pipelining.schedules.ScheduleDualPipeV exists, installing a fallback alias if necessary[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[pipelining_schedule_patches.py:47] : [Patch:torchtitan.torch.pipelining_schedules_dualpipev] ScheduleDualPipeV available, no patch needed.[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.torch.pipelining_schedules_dualpipev (priority=50)[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:126] : [Patch] Applying torchtitan.primus_turbo.turbo_attention: Use Primus-Turbo Attention kernels for supported models[0m
+[[32m20260606 04:17:51[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------attention_patches.py:36] : [Patch:torchtitan.primus_turbo.turbo_attention] Enabling Primus-Turbo Attention for LLaMA3/LLaMA4/DeepSeek-V3/Qwen3...[0m
+[[32m20260606 04:17:52[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------attention_patches.py:77] : [Patch:torchtitan.primus_turbo.turbo_attention] Primus-Turbo Attention successfully installed for LLaMA3, LLaMA4, DeepSeek-V3 and Qwen3.[0m
+[[32m20260606 04:17:52[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.primus_turbo.turbo_attention (priority=50)[0m
+[[32m20260606 04:17:52[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:17:52[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:126] : [Patch] Applying torchtitan.primus_turbo.turbo_float8_linear: Use Primus-Turbo FP8Linear and model converter[0m
+[[32m20260606 04:17:52[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------fp8_linear_patches.py:36] : [Patch:torchtitan.primus_turbo.turbo_float8_linear] Enabling Primus-Turbo FP8Linear and model converter...[0m
+[aiter] waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_aiter_enum
+[[32m20260606 04:17:53[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------------------aiter.py:48] : waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_aiter_enum[0m
+[aiter] import [module_aiter_enum] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_aiter_enum.so
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------------------aiter.py:501] : import [module_aiter_enum] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_aiter_enum.so[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------fp8_linear_patches.py:52] : [Patch:torchtitan.primus_turbo.turbo_float8_linear] Primus-Turbo FP8Linear successfully installed.[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.primus_turbo.turbo_float8_linear (priority=50)[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:116] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:126] : [Patch] Applying torchtitan.primus_turbo.turbo_mx_linear: Use Primus-Turbo MXLinear and model converter[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------mx_linear_patches.py:36] : [Patch:torchtitan.primus_turbo.turbo_mx_linear] Enabling Primus-Turbo MXLinear and model converter...[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------mx_linear_patches.py:52] : [Patch:torchtitan.primus_turbo.turbo_mx_linear] Primus-Turbo MXLinear successfully installed.[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:130] : [Patch] ✓ Applied: torchtitan.primus_turbo.turbo_mx_linear (priority=50)[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:143] : [Patch] Applied 10/10 patches for torchtitan/setup: ['torchtitan.torch.dcp_consolidate_fallback', 'torchtitan.embedding.amp_alignment', 'torchtitan.torch.flex_attention_auxoutput', 'torchtitan.logger', 'torchtitan.training.mock_hf_dataset', 'torchtitan.model_override', 'torchtitan.torch.pipelining_schedules_dualpipev', 'torchtitan.primus_turbo.turbo_attention', 'torchtitan.primus_turbo.turbo_float8_linear', 'torchtitan.primus_turbo.turbo_mx_linear'][0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:146] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:312] : ================================================================================[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:313] : Setup started.[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:314] : ================================================================================[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:316] : ================================================================================[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:317] : Setup completed.[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:318] : ================================================================================[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:312] : ================================================================================[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:313] : Init started.[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:314] : ================================================================================[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------------config_utils.py:62] : Loaded and merged custom JobConfig from primus.backends.torchtitan.primus_turbo_extensions.config_extension[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mStarting job: Qwen 3 30B-A3B training[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][33m[1m[WARNING]  [0m[33m[1mENV[TORCH_NCCL_ASYNC_ERROR_HANDLING] = 1 will be overridden to 3 based on job config[0m
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------------------root.py:107] : Building 2-D device mesh with ['dp_shard_mod_ep', 'dp_shard_in_ep'], [1, 4][0m
+/opt/venv/lib/python3.12/site-packages/torch/distributed/device_mesh.py:603: UserWarning: Slicing a flattened dim from root mesh will be deprecated in PT 2.11. Users need to bookkeep the flattened mesh directly. 
+  sliced_mesh_layout = self._get_slice_mesh_layout(mesh_dim_names)
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------http_transport.py:135] : Started CheckpointServer on http://son-le5-mlops-ubuntu-gpu-mi350x8-2304gb-ric1:35757/checkpoint/...[0m
+2026-06-06T04:18:01.824 [INFO] [torchft::manager] - Creating LighthouseClient: establishing connection to http://10.130.0.13:29831
+2026-06-06T04:18:01.826 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Manager listening on http://10.130.0.2:13332
+2026-06-06T04:18:01.826 [INFO] [torchft::manager] - Creating ManagerClient: establishing connection to http://10.130.0.2:13332
+[[32m20260606 04:18:01[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------------------root.py:64] : [GC] Initial GC collection took 0.00 seconds[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------------------root.py:104] : Loading tokenizer from tokenizer.json[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mPreparing c4 dataset from allenai/c4[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------mock_dataset_patches.py:83] : [Patch:torchtitan.training.mock_hf_dataset] load_dataset('allenai/c4') is mocked.[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mBuilding qwen3 30B-A3B with Qwen3ModelArgs(_enforced='This field is used to enforce all fields have defaults.', dim=2048, n_layers=48, n_heads=32, n_kv_heads=4, vocab_size=151936, head_dim=128, hidden_dim=6144, norm_eps=1e-06, rope_theta=1000000, qk_norm=True, max_seq_len=4096, depth_init=True, use_flex_attn=False, attn_mask_type='causal', eos_id=151645, enable_weight_tying=False, moe_enabled=True, moe_inter_dim=768, moe_args=MoEArgs(num_experts=128, num_shared_experts=0, score_func='softmax', route_norm=True, route_scale=1.0, score_before_experts=False, top_k=8, use_grouped_mm=True, load_balance_coeff=0.001, _debug_force_load_balance=False))[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mCUDA capacity: AMD Instinct MI350X VF with 287.69GiB memory[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mTotal parameter count: dense 1,528,510,464, sparse 29,003,612,160, active 3,353,032,704[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[34mModel qwen3 30B-A3B [31msize: 30,532,122,624 total parameters[39m[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mCompiling the loss function with torch.compile[0m
+/opt/venv/lib/python3.12/site-packages/torch/distributed/device_mesh.py:603: UserWarning: Slicing a flattened dim from root mesh will be deprecated in PT 2.11. Users need to bookkeep the flattened mesh directly. 
+  sliced_mesh_layout = self._get_slice_mesh_layout(mesh_dim_names)
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mApplied selective activation checkpointing to the model[0m
+[[32m20260606 04:18:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mCompiling each TransformerBlock with torch.compile[0m
+[[32m20260606 04:18:14[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mApplied FSDP to the model[0m
+[[32m20260606 04:18:14[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mPeak FLOPS used for computing MFU: 2.300e+15[0m
+[[32m20260606 04:18:14[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mCUDA memory usage for model: 28.63GiB(9.95%)[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][33m[1m[WARNING]  [0m[33m[1m[-----------------------root.py:92] : model.safetensors.index.json not found at hf_assets_path: /scratch/longnguyen37/Primus/data/torchtitan/Qwen3-30B-A3B/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][33m[1m[WARNING]  [0m[33m[1mFault tolerance is enabled but enable_ft_dataloader_checkpoints is False. This means replicas can retrain over the same data multiple times, which can result in overfitting.[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][33m[1m[WARNING]  [0m[33m[1m[------------------manager.py:1065] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 0] `set_state_dict_fns` is deprecated, please use `register_state_dict_fn` instead[0m
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mCheckpointing active. Checkpoints will be loaded from and saved to /scratch/longnguyen37/Primus/examples/torchtitan/reports/MI350X/qwen3_30B_A3B_elastic/qwen3_30B_A3B_elastic_2nodes_perfverify_20260602_055651/checkpoints/r1_son[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mMixed precision training is handled by fully_shard[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mTrainer is initialized with local batch size 8, global batch size 64, gradient accumulation steps 1, sequence length 4096, total steps 200 (warmup 2)[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:316] : ================================================================================[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:317] : Init completed.[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:318] : ================================================================================[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:148] : [Runtime] Applying before_train patches...[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------------patch_runner.py:92] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------------patch_runner.py:93] : [Patch] Executing patches: backend=torchtitan, phase=before_train, backend_version=0.1.0, primus_version=None, model=namespace(name='qwen3', flavor='30B-A3B', hf_assets_path='Qwen/Qwen3-30B-A3B', converters=['primus_turbo']), module=pre_trainer, platform=None, dry_run=False, enabled_ids=None[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:107] : [Patch] Pre-filtered 0 patches (out of 0 total) for torchtitan/before_train[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:143] : [Patch] Applied 0/0 patches for torchtitan/before_train: [][0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[--------------patch_runner.py:146] : --------------------------------------------------------------------------------[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:312] : ================================================================================[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:313] : Training started.[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------train_runtime.py:314] : ================================================================================[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mTraining starts at step 1[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1mProfiling active. Traces will be saved at examples/torchtitan/reports/MI350X/qwen3_30B_A3B/profile_4gpus[0m
+2026-06-06T04:18:15.328 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 0
+2026-06-06T04:18:15.328 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 1
+2026-06-06T04:18:15.329 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 2
+2026-06-06T04:18:15.329 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 3
+2026-06-06T04:18:15.329 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] All workers joined - starting quorum
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] got lighthouse quorum LighthouseQuorumResponse { quorum: Some(Quorum { quorum_id: 6, participants: [QuorumMember { replica_id: "torchtitan_ft_0:e05f057c-3b2e-49d7-9401-70281fc6c970", address: "http://10.130.0.13:13331", store_address: "10.130.0.13:13231", step: 47, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }, QuorumMember { replica_id: "torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1", address: "http://10.130.0.2:13332", store_address: "10.130.0.2:13232", step: 0, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }], created: Some(Timestamp { seconds: 1780719495, nanos: 448898715 }) }) }
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 3
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] healing is required step=0, max_step=47, recover_src_replica_rank=0
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 0
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 1
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] healing is required step=0, max_step=47, recover_src_replica_rank=0
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] healing is required step=0, max_step=47, recover_src_replica_rank=0
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 2
+2026-06-06T04:18:15.450 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] healing is required step=0, max_step=47, recover_src_replica_rank=0
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------torchft_quorums.py:695] : [0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 0] reconfiguring for quorum_id=6 store_prefixed_addr='10.130.0.13:13231/torchft/6/0'[0m
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 0] resetting fr recording for quorum id 6[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 0] healing required, fetching checkpoint metadata from recover_src_manager_address='http://10.130.0.13:13331' max_step=47[0m
+2026-06-06T04:18:15.465 [INFO] [torchft::manager] - Creating ManagerClient: establishing connection to http://10.130.0.13:13331
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 0] fetching checkpoint from recover_src_replica_rank=0 with checkpoint_metadata='http://vu:44443/checkpoint/'[0m
+[[32m20260606 04:18:15[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------http_transport.py:153] : fetching checkpoint from http://vu:44443/checkpoint/47/full[0m
+/opt/venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+  torch._dynamo.utils.warn_once(msg)
+[aiter] start build [module_fmha_v3_fwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/build/module_fmha_v3_fwd
+[[32m20260606 04:18:16[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------------------aiter.py:549] : start build [module_fmha_v3_fwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/build/module_fmha_v3_fwd[0m
+[aiter] Current hipcc not support: -mllvm -amdgpu-coerce-illegal-types=1, skip it.
+[[32m20260606 04:18:19[0m][[36mrank-0/4[0m][33m[1m[WARNING]  [0m[33m[1m[---------------------aiter.py:394] : Current hipcc not support: -mllvm -amdgpu-coerce-illegal-types=1, skip it.[0m
+/opt/venv/lib/python3.12/site-packages/torch/distributed/_serialization.py:63: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /workspace/pytorch/torch/csrc/utils/tensor_new.cpp:1581.)
+  storage = torch.frombuffer(
+[aiter] [32mfinish build [module_fmha_v3_fwd], cost 26.5s [0m
+[[32m20260606 04:18:43[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------------------aiter.py:699] : [32mfinish build [module_fmha_v3_fwd], cost 26.5s [0m[0m
+[aiter] import [module_fmha_v3_fwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_fmha_v3_fwd.so
+[[32m20260606 04:18:43[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------------------aiter.py:501] : import [module_fmha_v3_fwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_fmha_v3_fwd.so[0m
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float | typing.SupportsIndex, softmax_scale: float | typing.SupportsIndex, is_causal: bool, window_size_left: int | typing.SupportsIndex, window_size_right: int | typing.SupportsIndex, return_softmax_lse: bool, return_dropout_randval: bool, how_v3_bf16_cvt: int | typing.SupportsIndex, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor]
+[[32m20260606 04:18:43[0m][[36mrank-0/4[0m][33m[1m[WARNING]  [0m[33m[1m[---------------------aiter.py:953] : type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float | typing.SupportsIndex, softmax_scale: float | typing.SupportsIndex, is_causal: bool, window_size_left: int | typing.SupportsIndex, window_size_right: int | typing.SupportsIndex, return_softmax_lse: bool, return_dropout_randval: bool, how_v3_bf16_cvt: int | typing.SupportsIndex, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor][0m
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16_causal.co GetFunction: _ZN5aiter26fmha_fwd_hd128_bf16_causalE Success
+[[32m20260606 04:19:13[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-------------http_transport.py:36] : fetching checkpoint from http://vu:44443/checkpoint/47/full took 58.51174758002162s[0m
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16_causal.co GetFunction: _ZN5aiter26fmha_fwd_hd128_bf16_causalE Success
+[aiter] waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd
+[[32m20260606 04:19:20[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[----------------------aiter.py:48] : waiting for baton release at /opt/venv/lib/python3.12/site-packages/aiter/jit/build/lock_module_fmha_v3_bwd[0m
+[aiter] import [module_fmha_v3_bwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_fmha_v3_bwd.so
+[[32m20260606 04:19:45[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[---------------------aiter.py:501] : import [module_fmha_v3_bwd] under /opt/venv/lib/python3.12/site-packages/aiter/jit/module_fmha_v3_bwd.so[0m
+[aiter] type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float | typing.SupportsIndex, softmax_scale: float | typing.SupportsIndex, is_causal: bool, window_size_left: int | typing.SupportsIndex, window_size_right: int | typing.SupportsIndex, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int | typing.SupportsIndex, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor]
+[[32m20260606 04:19:45[0m][[36mrank-0/4[0m][33m[1m[WARNING]  [0m[33m[1m[---------------------aiter.py:953] : type hints mismatch, override to --> fmha_v3_bwd(dout: torch.Tensor, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor, softmax_lse: torch.Tensor, dropout_p: float | typing.SupportsIndex, softmax_scale: float | typing.SupportsIndex, is_causal: bool, window_size_left: int | typing.SupportsIndex, window_size_right: int | typing.SupportsIndex, deterministic: bool, is_v3_atomic_fp32: bool, how_v3_bf16_cvt: int | typing.SupportsIndex, dq: Optional[torch.Tensor] = None, dk: Optional[torch.Tensor] = None, dv: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, rng_state: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor][0m
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_bwd/bwd_hd128_odo_bf16.co GetFunction: _ZN5aiter23fmha_bwd_hd128_odo_bf16E Success
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_bwd/bwd_hd128_bf16_causal_br_a16_psskddv.co GetFunction: _ZN5aiter41fmha_bwd_hd128_bf16_causal_br_a16_psskddvE Success
+[aiter] hipModuleLoad: /opt/venv/lib/python3.12/site-packages/aiter_meta/hsa//gfx950/fmha_v3_bwd/bwd_hd128_dq_shuffle.co GetFunction: _ZN5aiter25fmha_bwd_hd128_dq_shuffleE Success
+[[32m20260606 04:20:19[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 47] applying pending state dict[0m
+[[32m20260606 04:20:24[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 47] Loaded state dict.[0m
+2026-06-06T04:20:37.740 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 2 should_commit=true
+2026-06-06T04:20:38.380 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 3 should_commit=true
+2026-06-06T04:20:39.430 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 1 should_commit=true
+2026-06-06T04:20:40.740 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 0 should_commit=true
+2026-06-06T04:20:40.740 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit completed should_commit=true
+[[32m20260606 04:20:40[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 47] should_commit=True enough_replicas=True, errored=None[0m
+[[32m20260606 04:20:40[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------torchft_commits.py:908] : [0m
+/opt/venv/lib/python3.12/site-packages/torch/distributed/device_mesh.py:603: UserWarning: Slicing a flattened dim from root mesh will be deprecated in PT 2.11. Users need to bookkeep the flattened mesh directly. 
+  sliced_mesh_layout = self._get_slice_mesh_layout(mesh_dim_names)
+[[32m20260606 04:20:40[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[31mstep: 48  [32mloss:  2.0545  [38;2;180;60;0mgrad_norm:  4.6051  [38;2;54;234;195mmemory: 184.76GiB(64.22%)  [34mtps: 223  [36mtflops: 5.14  [35mmfu: 0.22%[39m[0m
+2026-06-06T04:20:40.969 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 1
+2026-06-06T04:20:40.969 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 2
+2026-06-06T04:20:40.969 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 3
+2026-06-06T04:20:40.969 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 0
+2026-06-06T04:20:40.969 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] All workers joined - starting quorum
+2026-06-06T04:20:40.970 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] got lighthouse quorum LighthouseQuorumResponse { quorum: Some(Quorum { quorum_id: 6, participants: [QuorumMember { replica_id: "torchtitan_ft_0:e05f057c-3b2e-49d7-9401-70281fc6c970", address: "http://10.130.0.13:13331", store_address: "10.130.0.13:13231", step: 48, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }, QuorumMember { replica_id: "torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1", address: "http://10.130.0.2:13332", store_address: "10.130.0.2:13232", step: 48, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }], created: Some(Timestamp { seconds: 1780719640, nanos: 969232953 }) }) }
+2026-06-06T04:20:40.970 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 0
+2026-06-06T04:20:40.970 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 1
+2026-06-06T04:20:40.970 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 3
+2026-06-06T04:20:40.970 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 2
+2026-06-06T04:21:18.488 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 0 should_commit=true
+2026-06-06T04:21:18.488 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 2 should_commit=true
+2026-06-06T04:21:18.488 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 3 should_commit=true
+2026-06-06T04:21:18.488 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 1 should_commit=true
+2026-06-06T04:21:18.488 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit completed should_commit=true
+[[32m20260606 04:21:18[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 48] should_commit=True enough_replicas=True, errored=None[0m
+[[32m20260606 04:21:18[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------torchft_commits.py:908] : [0m
+[[32m20260606 04:21:18[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[31mstep: 49  [32mloss:  2.0418  [38;2;180;60;0mgrad_norm:  3.9684  [38;2;54;234;195mmemory: 213.31GiB(74.15%)  [34mtps: 872  [36mtflops: 20.12  [35mmfu: 0.87%[39m[0m
+2026-06-06T04:21:18.570 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 3
+[[32m20260606 04:21:18[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------------------root.py:64] : [GC] Performing periodic GC collection took 0.01 seconds[0m
+2026-06-06T04:21:18.571 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 0
+2026-06-06T04:21:18.579 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 2
+2026-06-06T04:21:18.579 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 1
+2026-06-06T04:21:18.579 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] All workers joined - starting quorum
+2026-06-06T04:21:18.822 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] got lighthouse quorum LighthouseQuorumResponse { quorum: Some(Quorum { quorum_id: 6, participants: [QuorumMember { replica_id: "torchtitan_ft_0:e05f057c-3b2e-49d7-9401-70281fc6c970", address: "http://10.130.0.13:13331", store_address: "10.130.0.13:13231", step: 49, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }, QuorumMember { replica_id: "torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1", address: "http://10.130.0.2:13332", store_address: "10.130.0.2:13232", step: 49, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }], created: Some(Timestamp { seconds: 1780719678, nanos: 821397652 }) }) }
+2026-06-06T04:21:18.822 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 1
+2026-06-06T04:21:18.822 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 2
+2026-06-06T04:21:18.822 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 0
+2026-06-06T04:21:18.822 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 3
+2026-06-06T04:21:54.155 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 2 should_commit=true
+2026-06-06T04:21:54.155 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 1 should_commit=true
+2026-06-06T04:21:54.155 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 0 should_commit=true
+2026-06-06T04:21:54.155 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 3 should_commit=true
+2026-06-06T04:21:54.155 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit completed should_commit=true
+[[32m20260606 04:21:54[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 49] should_commit=True enough_replicas=True, errored=None[0m
+[[32m20260606 04:21:54[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------torchft_commits.py:908] : [0m
+[[32m20260606 04:21:54[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[31mstep: 50  [32mloss:  2.0213  [38;2;180;60;0mgrad_norm:  3.2503  [38;2;54;234;195mmemory: 213.31GiB(74.15%)  [34mtps: 919  [36mtflops: 21.21  [35mmfu: 0.92%[39m[0m
+2026-06-06T04:21:54.224 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 3
+2026-06-06T04:21:54.224 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 1
+2026-06-06T04:21:54.225 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 0
+2026-06-06T04:21:54.225 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 2
+2026-06-06T04:21:54.225 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] All workers joined - starting quorum
+2026-06-06T04:21:57.724 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] got lighthouse quorum LighthouseQuorumResponse { quorum: Some(Quorum { quorum_id: 6, participants: [QuorumMember { replica_id: "torchtitan_ft_0:e05f057c-3b2e-49d7-9401-70281fc6c970", address: "http://10.130.0.13:13331", store_address: "10.130.0.13:13231", step: 50, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }, QuorumMember { replica_id: "torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1", address: "http://10.130.0.2:13332", store_address: "10.130.0.2:13232", step: 50, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }], created: Some(Timestamp { seconds: 1780719717, nanos: 723006638 }) }) }
+2026-06-06T04:21:57.724 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 2
+2026-06-06T04:21:57.724 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 1
+2026-06-06T04:21:57.724 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 3
+2026-06-06T04:21:57.724 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 0
+2026-06-06T04:22:31.542 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 1 should_commit=true
+2026-06-06T04:22:31.542 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 0 should_commit=true
+2026-06-06T04:22:31.542 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 2 should_commit=true
+2026-06-06T04:22:31.542 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 3 should_commit=true
+2026-06-06T04:22:31.542 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit completed should_commit=true
+[[32m20260606 04:22:31[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 50] should_commit=True enough_replicas=True, errored=None[0m
+[[32m20260606 04:22:31[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------torchft_commits.py:908] : [0m
+[[32m20260606 04:22:31[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[31mstep: 51  [32mloss:  2.0059  [38;2;180;60;0mgrad_norm:  2.9008  [38;2;54;234;195mmemory: 213.31GiB(74.15%)  [34mtps: 876  [36mtflops: 20.23  [35mmfu: 0.88%[39m[0m
+2026-06-06T04:22:31.612 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 2
+2026-06-06T04:22:31.612 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 0
+2026-06-06T04:22:31.612 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 1
+2026-06-06T04:22:31.612 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 3
+2026-06-06T04:22:31.612 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] All workers joined - starting quorum
+2026-06-06T04:22:31.613 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] got lighthouse quorum LighthouseQuorumResponse { quorum: Some(Quorum { quorum_id: 6, participants: [QuorumMember { replica_id: "torchtitan_ft_0:e05f057c-3b2e-49d7-9401-70281fc6c970", address: "http://10.130.0.13:13331", store_address: "10.130.0.13:13231", step: 51, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }, QuorumMember { replica_id: "torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1", address: "http://10.130.0.2:13332", store_address: "10.130.0.2:13232", step: 51, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }], created: Some(Timestamp { seconds: 1780719751, nanos: 612032389 }) }) }
+2026-06-06T04:22:31.613 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 3
+2026-06-06T04:22:31.613 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 2
+2026-06-06T04:22:31.613 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 1
+2026-06-06T04:22:31.613 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 0
+2026-06-06T04:23:07.438 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 0 should_commit=true
+2026-06-06T04:23:07.438 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 2 should_commit=true
+2026-06-06T04:23:07.438 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 3 should_commit=true
+2026-06-06T04:23:07.439 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 1 should_commit=true
+2026-06-06T04:23:07.439 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit completed should_commit=true
+[[32m20260606 04:23:07[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 51] should_commit=True enough_replicas=True, errored=None[0m
+[[32m20260606 04:23:07[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------torchft_commits.py:908] : [0m
+[[32m20260606 04:23:07[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[31mstep: 52  [32mloss:  1.9783  [38;2;180;60;0mgrad_norm:  1.6433  [38;2;54;234;195mmemory: 213.31GiB(74.15%)  [34mtps: 913  [36mtflops: 21.07  [35mmfu: 0.92%[39m[0m
+2026-06-06T04:23:07.506 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 3
+2026-06-06T04:23:07.506 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 1
+2026-06-06T04:23:07.507 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 0
+2026-06-06T04:23:07.507 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 2
+2026-06-06T04:23:07.507 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] All workers joined - starting quorum
+2026-06-06T04:23:07.507 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] got lighthouse quorum LighthouseQuorumResponse { quorum: Some(Quorum { quorum_id: 6, participants: [QuorumMember { replica_id: "torchtitan_ft_0:e05f057c-3b2e-49d7-9401-70281fc6c970", address: "http://10.130.0.13:13331", store_address: "10.130.0.13:13231", step: 52, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }, QuorumMember { replica_id: "torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1", address: "http://10.130.0.2:13332", store_address: "10.130.0.2:13232", step: 52, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }], created: Some(Timestamp { seconds: 1780719787, nanos: 506589363 }) }) }
+2026-06-06T04:23:07.507 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 2
+2026-06-06T04:23:07.507 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 3
+2026-06-06T04:23:07.507 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 1
+2026-06-06T04:23:07.507 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 0
+2026-06-06T04:23:42.344 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 2 should_commit=true
+2026-06-06T04:23:42.344 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 0 should_commit=true
+2026-06-06T04:23:42.344 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 3 should_commit=true
+2026-06-06T04:23:42.345 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 1 should_commit=true
+2026-06-06T04:23:42.345 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit completed should_commit=true
+[[32m20260606 04:23:42[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 52] should_commit=True enough_replicas=True, errored=None[0m
+[[32m20260606 04:23:42[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------torchft_commits.py:908] : [0m
+[[32m20260606 04:23:42[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[31mstep: 53  [32mloss:  1.9717  [38;2;180;60;0mgrad_norm:  1.5431  [38;2;54;234;195mmemory: 213.31GiB(74.15%)  [34mtps: 939  [36mtflops: 21.67  [35mmfu: 0.94%[39m[0m
+/opt/venv/lib/python3.12/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+2026-06-06T04:23:42.414 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 2
+2026-06-06T04:23:42.414 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 3
+2026-06-06T04:23:42.414 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 1
+2026-06-06T04:23:42.415 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 0
+2026-06-06T04:23:42.415 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] All workers joined - starting quorum
+2026-06-06T04:23:42.415 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] got lighthouse quorum LighthouseQuorumResponse { quorum: Some(Quorum { quorum_id: 6, participants: [QuorumMember { replica_id: "torchtitan_ft_0:e05f057c-3b2e-49d7-9401-70281fc6c970", address: "http://10.130.0.13:13331", store_address: "10.130.0.13:13231", step: 53, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }, QuorumMember { replica_id: "torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1", address: "http://10.130.0.2:13332", store_address: "10.130.0.2:13232", step: 53, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }], created: Some(Timestamp { seconds: 1780719822, nanos: 414666189 }) }) }
+2026-06-06T04:23:42.415 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 0
+2026-06-06T04:23:42.415 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 2
+2026-06-06T04:23:42.415 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 1
+2026-06-06T04:23:42.415 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 3
+2026-06-06T04:24:18.315 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 2 should_commit=true
+2026-06-06T04:24:18.315 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 0 should_commit=true
+2026-06-06T04:24:18.315 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 3 should_commit=true
+2026-06-06T04:24:18.315 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit request from 1 should_commit=true
+2026-06-06T04:24:18.315 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] should_commit completed should_commit=true
+[[32m20260606 04:24:18[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[------------------manager.py:1062] : [torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1/0 - step 53] should_commit=True enough_replicas=True, errored=None[0m
+[[32m20260606 04:24:18[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[-----------torchft_commits.py:908] : [0m
+[[32m20260606 04:24:18[0m][[36mrank-0/4[0m][1m[INFO]     [0m[1m[31mstep: 54  [32mloss:  1.9740  [38;2;180;60;0mgrad_norm:  1.8576  [38;2;54;234;195mmemory: 213.31GiB(74.15%)  [34mtps: 911  [36mtflops: 21.03  [35mmfu: 0.91%[39m[0m
+2026-06-06T04:24:18.388 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 3
+2026-06-06T04:24:18.388 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 1
+2026-06-06T04:24:18.388 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 2
+2026-06-06T04:24:18.388 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Start quorum for group_rank 0
+2026-06-06T04:24:18.388 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] All workers joined - starting quorum
+2026-06-06T04:24:18.389 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] got lighthouse quorum LighthouseQuorumResponse { quorum: Some(Quorum { quorum_id: 6, participants: [QuorumMember { replica_id: "torchtitan_ft_0:e05f057c-3b2e-49d7-9401-70281fc6c970", address: "http://10.130.0.13:13331", store_address: "10.130.0.13:13231", step: 54, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }, QuorumMember { replica_id: "torchtitan_ft_1:d6c83cc2-e637-43a1-b821-b7be1d4601a1", address: "http://10.130.0.2:13332", store_address: "10.130.0.2:13232", step: 54, world_size: 4, shrink_only: false, commit_failures: 0, data: "" }], created: Some(Timestamp { seconds: 1780719858, nanos: 387993208 }) }) }
+2026-06-06T04:24:18.389 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 0
+2026-06-06T04:24:18.389 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 1
+2026-06-06T04:24:18.389 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 3
+2026-06-06T04:24:18.389 [INFO] [torchft::manager] - [Replica torchtitan_ft_1] Finished quorum for group_rank 2
